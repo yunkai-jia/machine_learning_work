@@ -1,0 +1,66 @@
+dataset:
+  train_path: data/train.csv
+  test_path: data/test.csv
+  target_column: market_forward_excess_returns
+  id_column: date_id
+cv:
+  n_splits: 5
+  shuffle: true
+  seeds:
+  - 42
+  - 2025
+  - 7
+preprocess:
+  numeric_impute: median
+  categorical_impute: most_frequent
+  scaling: standard
+  encoding: onehot
+  clip_outliers: false
+metrics:
+- rmse
+- mae
+- r2
+models:
+  linear:
+    enabled: true
+  ridge:
+    enabled: true
+    alpha: 1.0
+  lasso:
+    enabled: false
+    alpha: 0.001
+  random_forest:
+    enabled: true
+    n_estimators: 500
+    max_depth: null
+  xgboost:
+    enabled: true
+    n_estimators: 800
+    learning_rate: 0.05
+    max_depth: 8
+    subsample: 0.8
+    colsample_bytree: 0.8
+  lightgbm:
+    enabled: true
+    n_estimators: 1000
+    learning_rate: 0.05
+    num_leaves: 63
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    lambda_l2: 1.0
+  catboost:
+    enabled: false
+    iterations: 1000
+    learning_rate: 0.05
+    depth: 8
+  extra_trees:
+    enabled: true
+    n_estimators: 600
+    max_depth: null
+  knn:
+    enabled: true
+    n_neighbors: 25
+output:
+  oof_predictions: outputs/oof.csv
+  test_predictions: outputs/test_pred.csv
+  model_summary: outputs/summary.json
